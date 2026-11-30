@@ -6,7 +6,7 @@ from websockets.asyncio.server import serve
 
 async def echo(websocket):
     async for message in websocket:
-        if not message.isspace():
+        if not message.isspace() and not len(message) == 0:
             await websocket.send("OK:" + message)
         else:
             message = "ERR:EMPTY"
